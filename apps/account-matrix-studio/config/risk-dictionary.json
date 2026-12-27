@@ -1,0 +1,114 @@
+{
+  "version": "2026.12.1",
+  "target_platforms": [
+    "douyin",
+    "xiaohongshu"
+  ],
+  "target_categories": [
+    "shoes",
+    "apparel"
+  ],
+  "ai_cliche_blacklist": [
+    { "term": "赋能", "replacement": "帮运营省掉拍图时间 / 直接出片投流" },
+    { "term": "抓手", "replacement": "具体切入点 / 最有效的一步" },
+    { "term": "闭环", "replacement": "从出片到接住私信的整套流程" },
+    { "term": "总而言之", "replacement": "说白了 / 算笔实在账" },
+    { "term": "不仅如此", "replacement": "更关键的是 / 还有一点" },
+    { "term": "颠覆", "replacement": "把传统 7 天的活缩到当天" },
+    { "term": "众所周知", "replacement": "做鞋服的基本都踩过这个坑" },
+    { "term": "在这个快节奏的时代", "replacement": "现在千川起量慢" },
+    { "term": "值得注意的是", "replacement": "这里最容易翻车的是" },
+    { "term": "降本增效", "replacement": "少花外拍冤枉钱、多出几条能跑的素材" },
+    { "term": "痛点痛彻心扉", "replacement": "月底算完退货直接倒贴" },
+    { "term": "综上所述", "replacement": "核心就两句话" },
+    { "term": "重塑", "replacement": "重新换套做法" },
+    { "term": "打造", "replacement": "搭一套 / 跑出一套" },
+    { "term": "矩阵生态", "replacement": "几个分号一起推流" },
+    { "term": "全方位", "replacement": "从头到尾 / 拆镜看细节" },
+    { "term": "毫无疑问", "replacement": "实测下来看" },
+    { "term": "不言而喻", "replacement": "看后台数据就知道" },
+    { "term": "深度解析", "replacement": "拆开逐帧看" },
+    { "term": "一站式", "replacement": "一套流直接出片" },
+    { "term": "海量", "replacement": "几十上百条" },
+    { "term": "赋能商家", "replacement": "让商家少养两个剪辑" },
+    { "term": "保驾护航", "replacement": "盯着别踩限流红线" },
+    { "term": "焕然一新", "replacement": "换个场景和模特质感" },
+    { "term": "引领行业", "replacement": "同行目前刚跑通的做法" },
+    { "term": "破局之道", "replacement": "眼下能落地的解法" },
+    { "term": "姐妹们快看", "replacement": "跑千川/做女装的老板看过来" },
+    { "term": "绝绝子", "replacement": "成片质感能直接过审" }
+  ],
+  "platform_forbidden_words": {
+    "douyin": [
+      { "term": "左下角", "safe_alternative": "点主页看置顶 / 评论区看拆解" },
+      { "term": "右下角", "safe_alternative": "点头像看主页详情" },
+      { "term": "小黄车", "safe_alternative": "企业主页服务入口" },
+      { "term": "购物车", "safe_alternative": "下方官方咨询卡片" },
+      { "term": "稳赚不赔", "safe_alternative": "先拿 1 款品跑测试样片看点击率" },
+      { "term": "内部黑科技", "safe_alternative": "固化分镜与合规去重工作流" }
+    ],
+    "xiaohongshu": [
+      { "term": "AI代运营托管", "safe_alternative": "人机协同视觉工作流" },
+      { "term": "全自动日更百号", "safe_alternative": "多视角人工把关轻矩阵" },
+      { "term": "必爆笔记", "safe_alternative": "高点击率结构拆解" },
+      { "term": "全网最低价", "safe_alternative": "首单低门槛测款试跑价" },
+      { "term": "私聊发报价表", "safe_alternative": "评论区留你的类目，发你对应测试样本" }
+    ],
+    "advertising_law": [
+      { "term": "第一", "safe_alternative": "产业带商家常用解法" },
+      { "term": "最", "safe_alternative": "实测表现更稳" },
+      { "term": "100%", "safe_alternative": "大幅提升 / 实测稳定出片" },
+      { "term": "绝对", "safe_alternative": "大概率避免 / 显著减少" },
+      { "term": "包爆", "safe_alternative": "用多组切口拉高跑出爆款的概率" },
+      { "term": "永久防封", "safe_alternative": "严格遵循平台规范降低限流风险" }
+    ],
+    "off_platform_redirect": [
+      { "term": "加微信", "safe_alternative": "点下方官方私信卡片" },
+      { "term": "vx", "safe_alternative": "私信领对应类目样片" },
+      { "term": "V我", "safe_alternative": "后台直接发送产品图试跑" },
+      { "term": "二维码", "safe_alternative": "官方留资组件" },
+      { "term": "手机号", "safe_alternative": "企业号合规联系方式" },
+      { "term": "微信号", "safe_alternative": "通过企业私信组件获取" }
+    ]
+  },
+  "dedup_and_qa_thresholds": {
+    "max_cross_account_similarity": 0.20,
+    "douyin_speech_rate_chars_per_sec": {
+      "target_min": 5.2,
+      "target_max": 5.5,
+      "allowed_min": 4.8,
+      "allowed_max": 5.9,
+      "max_chars_per_3s_shot": 18
+    },
+    "min_real_footage_ratio": 0.30,
+    "min_qa_pass_score": 8,
+    "max_auto_rewrite_retries": 2,
+    "require_aigc_disclosure_when_synthetic": true
+  },
+  "lead_scoring_rules": {
+    "S": {
+      "label": "高意向即时成交线索",
+      "criteria": "鞋服类目在营商家/工厂/抖品牌 + 有明确投流或上新拍片刚需 + 明确想试样片或询价",
+      "response_sla_seconds": 15,
+      "auto_action": "抛出1款品免费跑3条对比样片钩子，推送官方企微留资卡并立即通知人工接管"
+    },
+    "A": {
+      "label": "中意向待筛选线索",
+      "criteria": "确认为鞋服从业者，询问具体案例效果或发了品类，但尚未确认投放预算与紧迫度",
+      "response_sla_seconds": 15,
+      "auto_action": "先给对应品类参考资料，追问1个核心卡点问题（缺测款还是素材衰减）"
+    },
+    "B": {
+      "label": "培育观察线索",
+      "criteria": "运营个人/纯想领免费资料或提示词，暂无拍板权或暂未投流",
+      "response_sla_seconds": 30,
+      "auto_action": "发送标准化行业分镜资料包并打标入池培育"
+    },
+    "C": {
+      "label": "低匹配/非目标线索",
+      "criteria": "非电商行业、卖软件推销同行、纯白嫖无店铺意向",
+      "response_sla_seconds": 60,
+      "auto_action": "礼貌简短回复结束对话，不触发人工介入"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Secrets & runtime state
+.env
+.env.*
+*.key
+*.pem
+*.db
+*.sqlite
+*.sqlite3
+accounts.local.json
+storage_state.json
+browser_profile/
+state/
+profiles/
+ssh_keys/
+# Dependencies & binaries
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+apps/account-matrix-studio/bin/
+apps/account-matrix-studio/assets/
+.DS_Store
+Thumbs.db

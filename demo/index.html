@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>账号矩阵工作台 · Account Matrix Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F5A623'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='15' fill='%230B0D12'%3EAM%3C/text%3E%3C/svg%3E" />
+  <script>
+    window.__AMS_DEMO__ = true;
+
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        if (params.get("embed") === "1") document.documentElement.classList.add("is-embed");
+        var t = params.get("theme") || localStorage.getItem("ams_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">AM</div>
+        <div>
+          <div class="brand-title">账号矩阵工作台</div>
+          <div class="brand-sub">Account Matrix Studio · 每日自动做片与定时发片</div>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="主频道导航">
+        <button class="nav-pill active" data-channel="today">
+          <svg class="icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>今日作品</span>
+        </button>
+        <button class="nav-pill" data-channel="create">
+          <svg class="icon" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+          <span>选款出片</span>
+        </button>
+        <button class="nav-pill" data-channel="schedule">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>自动排期</span>
+        </button>
+        <button class="nav-pill" data-channel="accounts">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>矩阵账号</span>
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <button id="btnDemoToggle" class="btn btn-sm" title="切换真实工作台数据或演示样片">
+          <span id="demoDot" class="status-dot"></span>
+          <span id="demoLabel">实机状态</span>
+        </button>
+        <button id="btnThemeToggle" class="icon-btn" title="切换影院暗黑 / 极简暖白主题">
+          <svg id="iconSun" class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="iconMoon" class="icon" viewBox="0 0 24 24" style="display:none;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- 频道 1：今日作品 -->
+    <section id="view-today" class="channel-view active">
+      <div class="hero-head">
+        <div>
+          <h1 class="hero-title">今天要发的两条片</h1>
+          <p class="hero-sub">早 9 点已自动做好并完成画面验货，下午 5 点准时错峰发往抖音和小红书矩阵号。</p>
+        </div>
+        <button id="btnGoCreate" class="btn btn-primary">去选新款出片</button>
+      </div>
+
+      <div id="todayWorksGrid" class="works-grid"></div>
+
+      <div class="section-head">
+        <h2 class="section-title">今天配好的真鞋封面大图</h2>
+        <span class="section-hint">点击任意封面可全屏细看清晰度与排版</span>
+      </div>
+      <div id="todayCoversGrid" class="covers-grid"></div>
+    </section>
+
+    <!-- 频道 2：选款出片 -->
+    <section id="view-create" class="channel-view">
+      <div class="hero-head">
+        <div>
+          <h1 class="hero-title">选一双鞋，三步出矩阵大片</h1>
+          <p class="hero-sub">不用调复杂参数，挑好真鞋图和喜欢的拍法，系统自动完成换款、配音、封面与验货。</p>
+        </div>
+        <button id="btnOpenSkuFolder" class="btn">打开放鞋图的文件夹</button>
+      </div>
+
+      <div class="create-layout">
+        <article class="card">
+          <div class="step-label">第一步</div>
+          <h2 class="step-title">挑一双要拍的鞋</h2>
+          <div id="skuCardsList" class="sku-list"></div>
+        </article>
+
+        <article class="card">
+          <div class="step-label">第二步</div>
+          <h2 class="step-title">挑一种爆款大片拍法</h2>
+          <div id="recipeCardsGrid" class="recipe-grid"></div>
+        </article>
+
+        <article class="card">
+          <div class="step-label">第三步</div>
+          <h2 class="step-title">一键自动制片流程</h2>
+          <div id="flowStepList" class="flow-steps"></div>
+          <button id="btnRunCreate" class="btn btn-primary" style="width:100%;height:44px;font-size:14.5px;">
+            生成今天这组矩阵片
+          </button>
+          <div id="createSummaryBox" class="gen-preview-box">
+            选好左侧鞋款与拍法后，点击上方按钮即可按预设节奏自动出片与生成文案。
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 频道 3：自动排期 -->
+    <section id="view-schedule" class="channel-view">
+      <div class="hero-head">
+        <div>
+          <h1 class="hero-title">每天自动做片，天天发不重样</h1>
+          <p class="hero-sub">系统会自动记住拍过的鞋款和创意方向，确保近 90 天内绝不重复撞款。</p>
+        </div>
+        <span class="badge badge-ok"><span class="status-dot"></span>每日自动排期运行中</span>
+      </div>
+
+      <div class="rhythm-strip">
+        <div class="rhythm-node">
+          <div class="rhythm-time num">09:00</div>
+          <div class="rhythm-title">早 9 点自动做片</div>
+          <div class="rhythm-sub">自动挑选未拍过的新配色与新创意开拍</div>
+        </div>
+        <div class="rhythm-node">
+          <div class="rhythm-time num">自动验货</div>
+          <div class="rhythm-title">逐帧画面质检</div>
+          <div class="rhythm-sub">只放行画面清晰、无卡顿的合格成片</div>
+        </div>
+        <div class="rhythm-node">
+          <div class="rhythm-time num">17:15</div>
+          <div class="rhythm-title">发往抖音矩阵号</div>
+          <div class="rhythm-sub">自动挂载高清封面并准时进入定时发布</div>
+        </div>
+        <div class="rhythm-node">
+          <div class="rhythm-time num">17:30</div>
+          <div class="rhythm-title">发往小红书矩阵号</div>
+          <div class="rhythm-sub">错峰 15 分钟发布，配齐 3:4 种草主图</div>
+        </div>
+      </div>
+
+      <div id="planPairGrid" class="plan-pair"></div>
+
+      <div class="section-head">
+        <h2 class="section-title">历史已拍作品墙</h2>
+        <span class="section-hint">已自动记录在防重日历中，后续会自动避开这些拍法</span>
+      </div>
+      <div id="historyWallGrid" class="history-wall"></div>
+    </section>
+
+    <!-- 频道 4：矩阵账号 -->
+    <section id="view-accounts" class="channel-view">
+      <div class="hero-head">
+        <div>
+          <h1 class="hero-title">矩阵账号与出片通道</h1>
+          <p class="hero-sub">保持绿灯状态即可每天全自动运行，遇到登录过期一键扫码即可恢复。</p>
+        </div>
+        <button id="btnCheckAllAccounts" class="btn">全面检查一次</button>
+      </div>
+
+      <div id="accountsGrid" class="accounts-grid"></div>
+    </section>
+  </main>
+
+  <!-- 全屏看片 / 看大图灯箱 -->
+  <div id="lightbox" class="lightbox">
+    <div class="lightbox-box">
+      <div class="lightbox-head">
+        <strong id="lightboxTitle">预览</strong>
+        <button id="btnCloseLightbox" class="btn btn-sm">关闭</button>
+      </div>
+      <div id="lightboxBody" class="lightbox-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
